@@ -1,12 +1,21 @@
-# 동국대학교 서울캠퍼스의 가을
+# 동국대학교 서울캠퍼스 · 내 위치
 
-[**웹에서 바로 보기**](https://gomgi851.github.io/dongguk-diorama/) · [교내 경로](https://gomgi851.github.io/dongguk-diorama/?routes=1) · [팔정도 야경](https://gomgi851.github.io/dongguk-diorama/?time=20:30)
+[**웹에서 바로 보기**](https://gomgi851.github.io/dongguk-location/) · [교내 경로](https://gomgi851.github.io/dongguk-location/?routes=1) · [팔정도 야경](https://gomgi851.github.io/dongguk-location/?time=20:30)
 
 동국대학교 서울캠퍼스를 가을 풍경으로 재구성한 비공식 3D 디오라마입니다. 팔정도와 만해광장 등을 둘러보고 시각을 바꿔 연등이 켜지는 모습을 볼 수 있습니다.
 
-[HTML 뷰어 다운로드](https://github.com/gomgi851/dongguk-diorama/releases/latest/download/Dongguk.html) · [편집용 GLB 모델 다운로드](https://github.com/gomgi851/dongguk-diorama/releases/latest/download/Dongguk.glb)
+## 모바일에서 내 위치 보기
 
-다운로드한 `Dongguk.html`을 WebGL 2를 지원하는 브라우저에서 열어 보세요. 뷰어에 모델 생성 코드가 들어 있어 HTML 파일 하나로 실행됩니다. GLB는 3D 편집용 정적 모델이며 시간과 조명 변화는 HTML 뷰어에서 볼 수 있습니다.
+1. 휴대폰에서 [캠퍼스 지도](https://gomgi851.github.io/dongguk-location/)를 열고 왼쪽 아래 **내 위치**를 누릅니다. 로그인은 필요 없습니다.
+2. 브라우저에서 위치를 허용하면 파란 점이 나타납니다. 반투명 원은 기기가 추정한 수평 오차 범위입니다. 실제 위치는 건물·지형 모델과 기기 수신 환경에 따라 달라질 수 있습니다.
+3. 위치가 바뀌면 점이 움직입니다. 지도를 옮긴 뒤 **내 위치**를 다시 누르면 현재 위치로 돌아옵니다. **경로**와 함께 사용할 수 있습니다.
+4. **×**를 누르거나 화면을 떠나면 위치 확인이 중단됩니다. 좌표를 서버로 전송하거나 브라우저 저장소에 보관하지 않습니다. 장면 저장 PNG에는 위치 점이 들어가지 않습니다.
+
+지도 범위 밖이거나 기기 오차가 100m를 넘으면 점 대신 안내를 표시합니다. 권한이 차단된 경우 기기와 브라우저의 위치 설정을 확인하세요. 층수나 실내 동선을 구분하지 않습니다.
+
+[src/location.js](src/location.js)는 팔정도 근처 북위 37.5582°, 동경 127°를 원점으로 삼아 위경도를 모형의 미터 좌표로 변환합니다. 후문·중문과 명진관·중앙도서관·남산학사 모서리를 기준으로 변환을 검사합니다.
+
+[원본 디오라마](https://github.com/gomgi851/dongguk-diorama)에서 분리한 프로젝트입니다. 위치 기능은 HTTPS 또는 localhost에서 사용하세요. [이 프로젝트의 HTML](dist/Dongguk.html) · [원본 정적 GLB 모델](https://github.com/gomgi851/dongguk-diorama/releases/latest/download/Dongguk.glb)
 
 ![팔정도의 가을 풍경](dist/Day.png)
 
@@ -51,7 +60,7 @@
 
 Node.js와 npm 환경에서 `npm ci` 후 실행합니다.
 
-- `npm run dev`는 http://127.0.0.1:4181 에서 개발용 뷰어를 실행합니다. 새로고침하면 코드 변경 사항이 반영됩니다.
+- `npm run dev`는 http://127.0.0.1:28540 에서 개발용 뷰어를 실행합니다. 새로고침하면 코드 변경 사항이 반영됩니다.
 - `npm test`는 완성된 모델에서 108계단 양쪽의 디딤판과 계단참 236곳, 남산학사 아래 두 통로와 차도 표면, 학생회관 간판의 발광 재질과 교내 경로의 3차원 연결 상태를 검사합니다.
 - `npm run build`는 다운로드용 HTML과 웹 공개용 `docs/`를 생성합니다. `main` 브랜치에 `docs/` 변경 사항을 푸시하면 GitHub Pages에 반영됩니다.
 - `npm run signs`는 입구 간판만 `dist/Namsan-Signs.glb`로 내보냅니다. 한글 건물명과 영문 윤곽은 `src/letters.js`에 있습니다.

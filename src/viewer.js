@@ -1,3 +1,5 @@
+import {locationControl} from './location.js'
+import {grade} from './land.js'
 import {routeOverlay} from './route-overlay.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -7,7 +9,8 @@ import {lighting} from './light.js'
 import {PI,cos,sin,clamp} from './mesh.js'
 const canvas=document.querySelector('canvas')
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
-renderer.setPixelRatio(Math.min(2,Math.max(1.35,devicePixelRatio)))
+const mobile=matchMedia('(pointer: coarse)').matches
+renderer.setPixelRatio(mobile?Math.min(1.5,devicePixelRatio):Math.min(2,Math.max(1.35,devicePixelRatio)))
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 renderer.shadowMap.autoUpdate=false
 const scene=new T.Scene(),model=campus()
@@ -34,7 +37,7 @@ for(const m of model.children.slice()){
   model.remove(m)
 }
 scene.add(model)
-const light=lighting(scene,model,renderer)
+const light=lighting(scene,model,renderer,mobile?2048:4096)
 const camera=new T.OrthographicCamera(-1,1,1,-1,1,2500)
 const controls=new OrbitControls(camera,canvas)
 controls.screenSpacePanning=false;controls.maxPolarAngle=PI*.435
@@ -57,7 +60,7 @@ const views=[
 ]
 const $=s=>document.querySelector(s)
 let time=930,dirty=true,active=0
-let routing=false,overlay
+let routing=false,overlay,customView=false
 const eye=eyeLevel(canvas,scene,()=>dirty=true)
 const currentCamera=()=>eye.active?eye.camera:camera
 function resize(){
@@ -91,6 +94,7 @@ $('#festoon').onclick=()=>festoon(!lanternObjects[0].visible)
 function select(i,keepLanterns=false){
   if(active!==i&&!keepLanterns)festoon(i!==8&&i!==9)
   active=i
+  customView=false
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
   const nav=$('nav'),b=buttons[i]
   nav.scrollTo({left:b.offsetLeft+b.offsetWidth/2-nav.clientWidth/2,behavior:'smooth'})
@@ -242,6 +246,17 @@ canvas.addEventListener('pointerup',e=>{
     lastTap=null
   }else lastTap={x,y,t}
 })
+const drawPosition=locationControl({
+  height:grade,
+  invalidate:()=>dirty=true,
+  center({x,y,z}){
+    if(eye.active)setEye(false)
+    customView=true
+    buttons.forEach(b=>b.setAttribute('aria-pressed','false'))
+    const span=Math.max(115,86*innerHeight/innerWidth)
+    fly(v3(x,y,z),100/span,controls.getAzimuthalAngle(),PI*.36)
+  }
+})
 function draw(){
   if(!dirty)return
   const span=100/camera.zoom
@@ -251,6 +266,7 @@ function draw(){
   renderer.render(scene,currentCamera())
   dirty=false
   if(ui.hidden)return
+  drawPosition(camera,eye.active)
   $('#north svg').style.transform='rotate('+((eye.active?eye.camera.rotation.y:controls.getAzimuthalAngle())-Math.atan(1/3))+'rad)'
   const len=[1,2,5,10,20,30,50,100,200,500].filter(x=>x*innerHeight/span<=95).at(-1)||1
   $('.scale span').style.width=len*innerHeight/span+'px'
@@ -283,7 +299,7 @@ function fit(){
   controls.minZoom=100/(Math.max(880/(innerWidth/innerHeight),695)*1.24)
   controls.maxZoom=12
   if(eye.active)eye.resize()
-  else view(active,true)
+  else if(!customView)view(active,true)
 }
 controls.addEventListener('change',()=>dirty=true)
 controls.addEventListener('start',()=>{move=null})

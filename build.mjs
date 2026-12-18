@@ -23,14 +23,14 @@ await copyFile('dist/THREE-LICENSE.txt','docs/THREE-LICENSE.txt')
 await copyFile('dist/Day.png','docs/Day.png')
 await writeFile('docs/.nojekyll','')
 await writeFile('docs/index.html',html.replace('</title>',`</title>
-<meta property="og:title" content="동국대학교 서울캠퍼스의 가을">
-<meta property="og:description" content="가을 캠퍼스를 3D로 둘러보고 교내 경로와 연등이 켜지는 밤 풍경을 만나보세요. 비공식 디오라마입니다.">
-<meta property="og:image" content="https://gomgi851.github.io/dongguk-diorama/Day.png">
+<meta property="og:title" content="동국대학교 서울캠퍼스 · 내 위치">
+<meta property="og:description" content="3D 캠퍼스에서 내 위치와 교내 경로를 확인하세요. 비공식 디오라마입니다.">
+<meta property="og:image" content="https://gomgi851.github.io/dongguk-location/Day.png">
 <meta property="og:image:alt" content="가을 단풍과 연등이 있는 동국대학교 팔정도 디오라마">
 <meta name="twitter:card" content="summary_large_image">`))
 if(process.argv.includes('--serve')){
   http.createServer(async(req,res)=>{
     try{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(await bundle())}
     catch(e){res.statusCode=500;res.end(String(e))}
-  }).listen(4181,'127.0.0.1',()=>console.log('http://127.0.0.1:4181'))
+  }).listen(28540,'127.0.0.1',()=>console.log('http://127.0.0.1:28540'))
 }

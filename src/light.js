@@ -31,7 +31,7 @@ function shade(model){
     m.material.map=tex
   }
 }
-export function lighting(scene,model,renderer){
+export function lighting(scene,model,renderer,shadowSize=4096){
   shade(model)
   const sun=new T.DirectionalLight(),sky=new T.HemisphereLight(),bounce=new T.DirectionalLight(0xffe2c4,.38)
   bounce.position.set(-.2,.35,-1)
@@ -47,7 +47,7 @@ export function lighting(scene,model,renderer){
   gateLight.position.set(-194.8,-11.55,31.8)
   scene.add(shrineLight,pondLight,stageLight,gateLight)
   sun.castShadow=true
-  sun.shadow.mapSize.setScalar(Math.min(renderer.capabilities.maxTextureSize,4096))
+  sun.shadow.mapSize.setScalar(Math.min(renderer.capabilities.maxTextureSize,shadowSize))
   sun.shadow.normalBias=.085;sun.shadow.bias=-.00009;sun.shadow.radius=2
   const ctx=paint(128),g=ctx.createRadialGradient(64,64,0,64,64,64)
   for(const [at,a] of [[0,1],[.16,.66],[.36,.3],[.72,.064],[1,0]])g.addColorStop(at,'rgba(255,255,255,'+a+')')

@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23e85e18' d='M22 3Q11 16 22 26Q33 16 22 3M6 10Q6 28 21 30Q16 24 15 14ZM38 10Q38 28 23 30Q28 24 29 14ZM1 21Q3 35 20 35ZM43 21Q41 35 24 35Z'/%3E%3C/svg%3E">
-<title>동국대학교 · 서울캠퍼스의 가을</title>
+<title>동국대학교 · 서울캠퍼스 내 위치</title>
 <style>
 @font-face{font-family:NeoDunggeunmo;src:url("data:font/woff2;base64,/*NEODGM*/") format("woff2");font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -80,10 +80,31 @@ dialog a{color:#ad4116;text-underline-offset:3px}
 @media(max-width:665px){#legend{top:135px;padding:7px 12px}}
 @media(max-height:570px){#legend{display:none!important}.side{gap:4px}.side .icon{height:35px;width:35px}.side{top:48%}}
 @media(max-height:450px){.side{flex-wrap:wrap-reverse;max-height:160px;align-content:end;top:46%}}
+#locator{position:fixed;left:var(--pad);bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 64px);max-width:calc(100vw - 2 * var(--pad) - 55px);display:flex;align-items:center;color:#184fa6}
+#locate{height:46px;gap:6px;padding:0 15px;font-size:16px}
+#locate svg{stroke-width:2}
+button#locate[aria-pressed=true]{background:#135cdb;color:white}
+#location-status{font-size:14px;line-height:1.25;padding:5px 0 5px 12px;word-break:keep-all;color:var(--ink)}
+#stop-location{width:44px;height:44px;color:var(--ink)}
+#stop-location[hidden]{display:none}
+#position{position:fixed;transform:translate(-50%,-50%);border-radius:50%;background:#006cff30;box-shadow:inset 0 0 0 1.5px #338affcc;pointer-events:none}
+#position::before,#position::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+#position::before{width:38px;height:38px;background:#217aff44}
+#position::after{width:16px;height:16px;background:#146cff;border:3px solid white;box-shadow:0 1px 6px #00296999}
+@media(max-width:845px){.actions,.scale{bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 63px)}#locator{bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 124px)}}
+@media(max-height:640px){.side{flex-wrap:wrap-reverse;max-height:170px;align-content:end;top:50%}#locator{max-width:calc(100vw - 145px)}}
+@media(max-height:510px){.actions,.scale{bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 46px)}#locator{bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 102px)}}
+@media(max-height:450px) and (min-width:666px){#locator{bottom:auto;top:65px}.side{top:48%}}
 </style></head><body>
 <canvas aria-label="드래그로 회전하고 휠로 확대하는 동국대학교 3D 디오라마"></canvas>
 <div id="ui">
 <div id="labels" hidden></div>
+<div id="position" hidden aria-hidden="true"></div>
+<div class="glass" id="locator">
+<button id="locate" aria-pressed="false" title="내 위치 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg>내 위치</button>
+<span id="location-status" role="status" hidden></span>
+<button id="stop-location" hidden aria-label="위치 표시 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+</div>
 <header>
 <div class="brand glass"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3Q11 16 22 26Q33 16 22 3"/><path id="petal" d="M6 10Q6 28 21 30C18 24 15 20 15 14ZM1 21Q3 35 20 35C16 31 11 31 7 25ZM6 35Q14 42 22 37Q30 42 38 35Q29 38 22 32Q15 38 6 35"/><use href="#petal" transform="translate(44 0) scale(-1 1)"/></svg>
 <div><h1>동국대학교</h1><small>SEOUL CAMPUS</small></div></div>
@@ -111,6 +132,8 @@ dialog a{color:#ad4116;text-underline-offset:3px}
 <button class="glass icon" id="save" aria-label="현재 장면 저장" title="현재 장면 저장"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 </div>
 <dialog class="glass"><h2>서울캠퍼스의 가을</h2><button class="icon" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+<p>왼쪽 아래 <strong>내 위치</strong>를 누르고 위치 접근을 허용하세요. 파란 점은 현재 위치, 원은 기기가 추정한 오차 범위예요. 실내나 건물 사이에서는 실제 위치와 다를 수 있어요. 눈높이에서는 내 위치를 누르면 모형으로 돌아옵니다.</p>
+<p>위치는 이 화면에서만 사용하며 서버에 보내거나 저장하지 않아요. ×를 누르거나 다른 탭으로 이동하면 위치 표시가 꺼집니다. U는 화면만 숨겨요.</p>
 <section class="font-credit" aria-label="글꼴 및 라이선스">
 글꼴 <a href="https://neodgm.dalgona.dev/" target="_blank" rel="noopener">Neo둥근모</a> · © 2017–2021 Eunbin Jeong (Dalgona.)
 <details><summary>SIL Open Font License 1.1 원문 보기</summary>

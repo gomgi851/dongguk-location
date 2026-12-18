@@ -1,5 +1,5 @@
 {
-  "name": "dongguk-diorama",
+  "name": "dongguk-location",
   "version": "1.8.2",
   "private": true,
   "type": "module",
@@ -7,7 +7,7 @@
     "build": "node build.mjs",
     "dev": "node build.mjs --serve",
     "model": "node export.mjs",
-    "test": "node tests/stairs.mjs",
+    "test": "node tests/location.mjs && node tests/stairs.mjs",
     "signs": "node export.mjs --signs"
   },
   "dependencies": {
